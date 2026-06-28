@@ -1,0 +1,53 @@
+<div class="page">
+  <header class="topbar">
+    <h1>Sistema de Preguntas</h1>
+  </header>
+
+  <main class="content">
+    <div class="toolbar">
+      <span class="total">Total: {{ preguntas.length }} pregunta(s)</span>
+      <div class="toolbar-actions">
+        <button class="btn-pdf" (click)="exportarPDF()">Exportar PDF</button>
+        <button class="btn-primary" (click)="mostrarFormulario()">+ Nueva Pregunta</button>
+      </div>
+    </div>
+
+    <app-formulario
+      *ngIf="formularioVisible"
+      [preguntaEditar]="seleccionada"
+      (guardado)="onGuardar($event)"
+      (cancelado)="cerrarFormulario()"
+    ></app-formulario>
+
+    <div class="table-wrapper">
+      <table *ngIf="preguntas.length > 0; else sinDatos">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Enunciado</th>
+            <th>Orden</th>
+            <th>Peso</th>
+            <th>Descripción</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of preguntas">
+            <td>{{ p.id }}</td>
+            <td>{{ p.enunciado }}</td>
+            <td class="center">{{ p.orden }}</td>
+            <td class="center"><span class="badge">{{ p.peso }}%</span></td>
+            <td class="desc">{{ p.descripcion || '—' }}</td>
+            <td class="acciones">
+              <button class="btn-edit" (click)="editar(p)">Editar</button>
+              <button class="btn-delete" (click)="eliminar(p.id)">Eliminar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <ng-template #sinDatos>
+        <p class="sin-datos">No hay preguntas registradas.</p>
+      </ng-template>
+    </div>
+  </main>
+</div>
